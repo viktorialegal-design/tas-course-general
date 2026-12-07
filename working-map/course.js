@@ -106,7 +106,7 @@ const topics = [
     "id": "m2-rV-t1",
     "name": "Вимоги та потреби клієнта, вибір продукту",
     "section": 4,
-    "url": "https://taslife-m2-r5-tema-1.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m2-r5-t1/"
   },
   {
     "id": "m2-rV-t2",
