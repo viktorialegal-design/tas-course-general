@@ -34,7 +34,7 @@ const topics = [
     "id": "m1-rI-t1",
     "name": "Загальна характеристика та основні положення законодавства",
     "section": 0,
-    "url": "https://taslife-ekspert-tema-1.oakengenet9.chatgpt.site/"
+    "url": "../"
   },
   {
     "id": "m1-rI-t2",
