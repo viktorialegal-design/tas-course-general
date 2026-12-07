@@ -6,23 +6,31 @@
 
 .hero h1{font-size:clamp(24px,3vw,34px);line-height:1.3;letter-spacing:-.4px}aside{overflow-y:auto}
 #publishedLessons,#github-lessons>.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-</style></head><body><aside><img src="assets/logo.png" alt="TAS life"><small>Майстерня курсу</small><nav aria-label="Основна навігація"><button data-view="overview" class="active">◈ Огляд роботи</button><button data-view="map">☷ Мапа курсу</button><button data-view="library">▤ Сторінки уроків</button><button data-view="analysis">↗ Рішення та наступні кроки</button><button data-view="workspace">✎ Мої доповнення</button></nav><footer>КУРС Діяльність страхового посередника: теоретичні основи та практичні аспекти<br>Робочий простір курсу<br>Оновлено · 05.11.2026</footer></aside><main><div class="top"><span class="eyebrow">TAS life / Створення курсу</span><span class="tag">Робочий дашборд</span></div>
+
+#currentLessons{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#publishedLessons[hidden]{display:none}
+#voice .card{margin-bottom:16px}
+.voice-badge{display:inline-block;padding:2px 9px;border-radius:20px;color:#174b50;background:#ddf4ec;font-size:13px;font-weight:700}
+.voice-file{margin:14px 0;overflow-wrap:anywhere}
+.voice-file audio{display:block;width:min(100%,420px);margin-top:6px}
+</style></head><body><aside><img src="assets/logo.png" alt="TAS life"><small>Майстерня курсу</small><nav aria-label="Основна навігація"><button data-view="map">☷ Мапа курсу</button><button data-view="overview">◈ Огляд роботи</button><button data-view="library">▤ Сторінки уроків</button><button data-view="voice">🎙 Озвучки</button><button data-view="archive">Архів</button></nav><footer>КУРС Діяльність страхового посередника: теоретичні основи та практичні аспекти<br>Робочий простір курсу<br>Оновлено · 07.12.2026</footer></aside><main><div class="top"><span class="eyebrow">TAS life / Створення курсу</span><span class="tag">Робочий дашборд</span></div>
 <section id="overview" class="panel active">
 <div class="hero">
 <h1>Діяльність страхового посередника: теоретичні основи та практичні аспекти</h1>
-<div class="row"><button class="btn" data-view="map">Відкрити мапу курсу</button><button class="btn" data-view="library">Сторінки уроків</button><button class="btn" id="addTop">Додати матеріал</button></div>
+<div class="row"><button class="btn" data-view="map">Відкрити мапу курсу</button><button class="btn" data-view="library">Сторінки уроків</button><button class="btn" id="addTop">Додати матеріал</button><button class="btn" data-view="voice">Озвучки</button></div>
 </div>
 <div class="grid"><article class="card"><h2>Погоджено тем</h2><span class="num" id="approved"></span></article></div>
 </section>
 <section id="map" class="panel">
 <h2>Мапа курсу</h2>
-<p class="sub">2 модулі · 7 розділів · 19 тем</p>
+<p class="sub">2 модулі · 7 розділів · 18 тем</p>
 <div class="row"><button class="btn" id="allSections">Розгорнути всі розділи</button></div>
 <div id="courseMap"></div>
-<section aria-labelledby="github-lessons-title" id="github-lessons">
-<h2 id="github-lessons-title">Уроки на GitHub Pages</h2>
-<div class="grid">
-<article class="card">
+</section>
+<section class="panel" id="library">
+<h2 id="github-lessons-title">Сторінки уроків на GitHub Pages</h2>
+<div id="currentLessons" class="grid">
+<article class="card"><span class="voice-badge">🎙 Voice</span>
 <span class="tag">GitHub</span>
 <h3>М1.Р1.Т-1. Законодавча основа страхування</h3>
 <p>Дослівна озвучка — 27 хв 36 с. Пояснення своїми словами — 10 хв 30 с.</p>
@@ -115,13 +123,158 @@
 </article>
 </div>
 </section>
+<div id="publishedLessons" hidden></div>
+<section id="voice" class="panel">
+<h2>Озвучки</h2>
+<div class="card">
+<h3>Голос диктора</h3>
+<p>Ідентифікатор голосу <code id="voiceId">9Sj8ugvpK1DmcAXyvi3a</code></p>
+<a class="btn" href="https://elevenlabs.io/app/voice-library?voiceId=9Sj8ugvpK1DmcAXyvi3a" target="_blank" rel="noopener">ElevenLabs</a>
+</div>
+<div class="card">
+<h3>Файли озвучок за темами</h3>
+<label for="voiceTopic">Тема</label>
+<select id="voiceTopic"></select>
+<p>Почни назву аудіофайлу з коду теми, наприклад <code id="voiceFilename"></code>. Завантаж файл через GitHub і збережи його в гілці <code>main</code>. Файли в репозиторії публічні.</p>
+<div class="row"><a class="btn primary" href="https://github.com/viktorialegal-design/tas-course-general/upload/main/working-map" target="_blank" rel="noopener">Завантажити аудіо в GitHub</a><button type="button" class="btn" id="refreshVoice">Оновити список</button></div>
+<p id="voiceStatus" role="status"></p>
+<div id="voiceFiles"></div>
+</div>
 </section>
-<section id="library" class="panel"><h2>Опубліковані сторінки курсу</h2><div id="publishedLessons" class="grid"></div></section>
+<section id="archive" class="panel">
+<h2>Архів</h2>
+<details class="section"><summary>Попередні матеріали</summary>
+<div class="row"><button class="btn" data-view="analysis">Робочий список перевірки</button><button class="btn" data-view="workspace">Мої доповнення й нотатки</button></div>
+<div id="archivedTopics"></div>
+</details>
+</section>
 <section id="analysis" class="panel">
-<h2>Робочий список перевірки</h2>
+<button class="btn" data-view="archive">До архіву</button><h2>Робочий список перевірки</h2>
 <div class="checklist" id="checklist"></div>
 </section>
-<section id="workspace" class="panel"><span class="eyebrow">Ваші робочі записи</span><h2>Мої доповнення</h2><p class="sub">Додавайте нові посилання й тексти, ведіть нотатки та пов’язуйте матеріали з темами.</p><div class="row"><button class="btn primary" id="addEntry">+ Додати матеріал</button><button class="btn" id="exportData">Експорт резервної копії</button><button class="btn" id="importData">Імпорт копії</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="note">Збереження локальне: цей браузер і цей пристрій. Експорт містить ваші доповнення, статуси тем, список перевірки та нотатки. Імпорт замінює поточні записи після підтвердження.</div><label for="notes">Загальні нотатки про курс</label><textarea id="notes" placeholder="Ідеї, питання до юристів, домовленості, наступні кроки…"></textarea><span id="saveStatus" class="sub" role="status"></span><h2>Додані матеріали <span id="entryCount"></span></h2><input id="entrySearch" type="search" placeholder="Пошук у доповненнях…" aria-label="Пошук у доповненнях"><div id="entries"></div></section></main>
+<section id="workspace" class="panel"><button class="btn" data-view="archive">До архіву</button><span class="eyebrow">Ваші робочі записи</span><h2>Мої доповнення</h2><p class="sub">Додавайте нові посилання й тексти, ведіть нотатки та пов’язуйте матеріали з темами.</p><div class="row"><button class="btn primary" id="addEntry">+ Додати матеріал</button><button class="btn" id="exportData">Експорт резервної копії</button><button class="btn" id="importData">Імпорт копії</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="note">Збереження локальне: цей браузер і цей пристрій. Експорт містить ваші доповнення, статуси тем, список перевірки та нотатки. Імпорт замінює поточні записи після підтвердження.</div><label for="notes">Загальні нотатки про курс</label><textarea id="notes" placeholder="Ідеї, питання до юристів, домовленості, наступні кроки…"></textarea><span id="saveStatus" class="sub" role="status"></span><h2>Додані матеріали <span id="entryCount"></span></h2><input id="entrySearch" type="search" placeholder="Пошук у доповненнях…" aria-label="Пошук у доповненнях"><div id="entries"></div></section></main>
 <dialog id="entryDialog"><form id="entryForm"><h2 id="formTitle">Новий матеріал</h2><label for="entryTitle">Назва *</label><input id="entryTitle" required maxlength="300" style="width:100%"><label for="entryTopic">Розташування в курсі</label><select id="entryTopic" style="width:100%"></select><label for="entryUrl">Вебпосилання</label><input id="entryUrl" type="url" placeholder="https://…" style="width:100%"><label for="entryText">Текст матеріалу або нотатка</label><textarea id="entryText"></textarea><div class="row"><button class="btn primary" type="submit">Зберегти</button><button class="btn" type="button" id="cancelEntry">Скасувати</button></div></form></dialog><div id="toast" class="toast hidden" role="status"></div><script src="course.js"></script>
+<script>
+const lessonCards = [...document.querySelectorAll('#currentLessons article')];
+const publishedTopics = topics.filter(topic => topic.url);
+if (lessonCards.length !== publishedTopics.length) throw new Error('Кількість тем на мапі не збігається з каталогом');
+const archivedUnpublished = topics.filter(topic => !topic.url);
+const archiveList = document.createElement('ul');
+for (const topic of topics) {
+  if (topic.url && !topic.url.startsWith('https://')) continue;
+  const item = document.createElement('li');
+  item.textContent = topic.name + ' — ';
+  if (topic.url) {
+    const link = document.createElement('a');
+    link.href = topic.url;
+    link.textContent = 'Попередня сторінка';
+    item.append(link);
+  } else {
+    item.append('Матеріали очікуються');
+  }
+  archiveList.append(item);
+}
+document.querySelector('#archivedTopics').append(archiveList);
+publishedTopics.forEach((topic, index) => {
+  topic.url = lessonCards[index].querySelector('a').getAttribute('href');
+});
+topics.splice(0, topics.length, ...publishedTopics);
+</script>
 <script src="app.js"></script>
+<script>
+const entryTopicPicker = document.querySelector('#entryTopic');
+archivedUnpublished.forEach(topic => entryTopicPicker.add(new Option('Архів · ' + topic.name, topic.id)));
+const builtInVoiceTopic = 'm1-r1-t1';
+const voiceTopics = topics.map((topic, index) => {
+  const match = topic.id.match(/^(m\d)-r[A-Z]+-t(\d+)$/);
+  return { code: match[1] + '-r' + (topic.section + 1) + '-t' + match[2], topic, card: lessonCards[index] };
+});
+const topicPicker = document.querySelector('#voiceTopic');
+const voiceStatus = document.querySelector('#voiceStatus');
+const voiceFiles = document.querySelector('#voiceFiles');
+const recordings = new Map();
+voiceTopics.forEach(({code, topic}) => topicPicker.add(new Option(code.toUpperCase() + ' · ' + topic.name, code)));
+
+function showRecordings() {
+  const code = topicPicker.value;
+  document.querySelector('#voiceFilename').textContent = code + '-original.mp3';
+  voiceFiles.replaceChildren();
+  if (code === builtInVoiceTopic) {
+    const link = document.createElement('a');
+    link.href = '../';
+    link.textContent = 'Тема 1 · дослівна озвучка (27 хв 36 с) та пояснення (10 хв 30 с)';
+    voiceFiles.append(link);
+  }
+  for (const file of recordings.get(code) || []) {
+    const item = document.createElement('div');
+    item.className = 'voice-file';
+    const link = document.createElement('a');
+    link.href = 'https://github.com/viktorialegal-design/tas-course-general/blob/main/working-map/' + encodeURIComponent(file.name);
+    link.textContent = file.name;
+    const player = document.createElement('audio');
+    player.controls = true;
+    player.preload = 'none';
+    player.setAttribute('aria-label', file.name);
+    player.src = './' + encodeURIComponent(file.name);
+    item.append(link, player);
+    voiceFiles.append(item);
+  }
+}
+
+function updateVoiceBadges() {
+  voiceTopics.forEach(({code, topic, card}) => {
+    if (code !== builtInVoiceTopic && !recordings.has(code)) return;
+    const mapRow = [...document.querySelectorAll('[data-status]')].find(select => select.dataset.status === topic.id)?.closest('.theme');
+    for (const container of [card, mapRow?.querySelector('.row')]) {
+      if (!container || container.querySelector('.voice-badge')) continue;
+      const badge = document.createElement('span');
+      badge.className = 'voice-badge';
+      badge.textContent = '🎙 Voice';
+      container.prepend(badge);
+    }
+  });
+}
+
+async function loadRecordings() {
+  const refresh = document.querySelector('#refreshVoice');
+  refresh.disabled = true;
+  voiceStatus.textContent = 'Завантаження списку…';
+  try {
+    const response = await fetch('https://api.github.com/repos/viktorialegal-design/tas-course-general/contents/working-map?ref=main');
+    if (!response.ok) throw new Error('GitHub API: ' + response.status);
+    const files = await response.json();
+    if (!Array.isArray(files)) throw new Error('Очікувався список файлів');
+    recordings.clear();
+    for (const file of files) {
+      if (file.type !== 'file' || !/\.(mp3|m4a|wav|ogg|opus|aac|flac|webm)$/i.test(file.name)) continue;
+      const code = file.name.toLowerCase().match(/^(m[12]-r[1-7]-t\d+)-/)?.[1];
+      if (!voiceTopics.some(topic => topic.code === code)) continue;
+      if (!recordings.has(code)) recordings.set(code, []);
+      recordings.get(code).push(file);
+    }
+    const count = [...recordings.values()].reduce((total, group) => total + group.length, 0);
+    voiceStatus.textContent = count ? 'Аудіофайлів у каталозі: ' + count : 'У каталозі ще немає завантажених файлів.';
+    showRecordings();
+    updateVoiceBadges();
+  } catch {
+    voiceStatus.textContent = 'Не вдалося отримати список із GitHub. Спробуй оновити його пізніше.';
+  } finally {
+    refresh.disabled = false;
+  }
+}
+
+topicPicker.addEventListener('change', showRecordings);
+document.querySelector('#refreshVoice').addEventListener('click', loadRecordings);
+document.querySelector('#courseMap').addEventListener('change', () => {
+  document.querySelector('#approved').textContent = topics.filter(topic => state.statuses[topic.id] === 'Погоджено').length + ' / ' + topics.length;
+});
+document.querySelectorAll('#courseMap details').forEach(section => { section.open = false; });
+const requestedView = location.hash.slice(1);
+if (!requestedView || ['voice', 'archive', 'github-lessons'].includes(requestedView)) {
+  view(requestedView === 'github-lessons' ? 'library' : requestedView || 'map');
+}
+showRecordings();
+updateVoiceBadges();
+loadRecordings();
+</script>
 </body></html>
