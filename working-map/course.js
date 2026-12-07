@@ -94,7 +94,7 @@ const topics = [
     "id": "m1-rIV-t2",
     "name": "Нормативно-правове забезпечення та відповідальність",
     "section": 3,
-    "url": "https://taslife-m1-r4-tema-2.viktoria-legal.chatgpt.site"
+    "url": "../lessons/m1-r4-t2/"
   },
   {
     "id": "m1-rIV-t3",
