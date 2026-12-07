@@ -40,7 +40,7 @@ const topics = [
     "id": "m1-rI-t2",
     "name": "Загальні вимоги до здійснення діяльності із страхування",
     "section": 0,
-    "url": "https://taslife-ekspert-tema-2.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m1-r1-t2/"
   },
   {
     "id": "m1-rI-t3",
