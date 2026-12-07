@@ -130,7 +130,7 @@ const topics = [
     "id": "m2-rVI-t3",
     "name": "Захист таємниці страхування",
     "section": 5,
-    "url": "https://taslife-m2-r6-tema-3.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m2-r6-t3/"
   },
   {
     "id": "m2-rVI-t4",
