@@ -52,7 +52,7 @@ const topics = [
     "id": "m1-rII-t1",
     "name": "Динаміка обсягів та показники страхового ринку",
     "section": 1,
-    "url": "https://taslife-m1-r2-tema-1.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m1-r2-t1/"
   },
   {
     "id": "m1-rIII-t1",
