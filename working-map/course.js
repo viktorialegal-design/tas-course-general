@@ -100,7 +100,7 @@ const topics = [
     "id": "m1-rIV-t3",
     "name": "Розкриття інформації, скарги та вирішення спорів",
     "section": 3,
-    "url": "https://taslife-m1-r4-tema-3.viktoria-legal.chatgpt.site"
+    "url": "../lessons/m1-r4-t3/"
   },
   {
     "id": "m2-rV-t1",
