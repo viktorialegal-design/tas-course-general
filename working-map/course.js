@@ -58,7 +58,7 @@ const topics = [
     "id": "m1-rIII-t1",
     "name": "Принципи страхування, класи та ризики",
     "section": 2,
-    "url": "https://taslife-m1-r3-tema-1.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m1-r3-t1/"
   },
   {
     "id": "m1-rIII-t2",
