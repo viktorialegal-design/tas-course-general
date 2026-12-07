@@ -82,7 +82,7 @@ const topics = [
     "id": "m1-rIII-t5",
     "name": "Державне регулювання та нагляд",
     "section": 2,
-    "url": "https://taslife-m1-r3-tema-5.viktoria-legal.chatgpt.site"
+    "url": "../lessons/m1-r3-t5/"
   },
   {
     "id": "m1-rIV-t1",
