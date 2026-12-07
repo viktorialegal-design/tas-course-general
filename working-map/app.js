@@ -30,8 +30,12 @@ document.addEventListener('click', event => {
   if (button) view(button.dataset.view);
 });
 
-$('#publishedLessons').innerHTML = topics.filter(topic => topic.url).map(topic =>
-  `<article class="card"><h3>${esc(topic.name)}</h3>${lessonLink(topic)}</article>`
+const orderedTopics = [...topics].sort((left, right) =>
+  left.section - right.section ||
+  Number(left.id.match(/-t(\d+)$/)[1]) - Number(right.id.match(/-t(\d+)$/)[1])
+);
+$('#publishedLessons').innerHTML = orderedTopics.filter(topic => topic.url).map(topic =>
+  `<article class="card"><span class="num">Модуль ${topic.section < 4 ? 'I' : 'II'} · Розділ ${esc(sections[topic.section][0])} · Тема ${esc(topic.id.match(/-t(\d+)$/)[1])}</span><h3>${esc(topic.name)}</h3>${lessonLink(topic)}</article>`
 ).join('');
 
 $('#courseMap').addEventListener('change',e=>{if(e.target.dataset.status){state.statuses[e.target.dataset.status]=e.target.value;save();$('#approved').textContent=topics.filter(t=>state.statuses[t.id]==='Погоджено').length+' / 19'}});
