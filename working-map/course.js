@@ -70,7 +70,7 @@ const topics = [
     "id": "m1-rIII-t3",
     "name": "Умови страхового продукту та договору страхування",
     "section": 2,
-    "url": "https://taslife-m1-r3-tema-3.viktoria-legal.chatgpt.site"
+    "url": "../lessons/m1-r3-t3/"
   },
   {
     "id": "m1-rIII-t4",
