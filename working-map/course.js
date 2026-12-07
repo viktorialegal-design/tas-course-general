@@ -142,7 +142,7 @@ const topics = [
     "id": "m2-rVII-t1",
     "name": "Оформлення та здійснення страхової виплати",
     "section": 6,
-    "url": "https://taslife-m2-r7-tema-1.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m2-r7-t1/"
   }
 ];
 
