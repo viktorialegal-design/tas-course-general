@@ -136,7 +136,7 @@ const topics = [
     "id": "m2-rVI-t4",
     "name": "Взаємодія посередника зі страховиком",
     "section": 5,
-    "url": "https://taslife-m2-r6-tema-4.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m2-r6-t4/"
   },
   {
     "id": "m2-rVII-t1",
