@@ -118,7 +118,7 @@ const topics = [
     "id": "m2-rVI-t1",
     "name": "Види страхових продуктів та їх умови",
     "section": 5,
-    "url": "https://taslife-m2-r6-tema-1.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m2-r6-t1/"
   },
   {
     "id": "m2-rVI-t2",
@@ -145,3 +145,4 @@ const topics = [
     "url": "https://taslife-m2-r7-tema-1.viktoria-legal.chatgpt.site/"
   }
 ];
+
