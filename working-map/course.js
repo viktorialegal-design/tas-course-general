@@ -124,7 +124,7 @@ const topics = [
     "id": "m2-rVI-t2",
     "name": "Укладання договорів, андеррайтинг та оформлення",
     "section": 5,
-    "url": "https://taslife-m2-r6-tema-2.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m2-r6-t2/"
   },
   {
     "id": "m2-rVI-t3",
