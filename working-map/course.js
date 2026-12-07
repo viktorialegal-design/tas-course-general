@@ -76,7 +76,7 @@ const topics = [
     "id": "m1-rIII-t4",
     "name": "Оцінка збитку, врегулювання та страхова виплата",
     "section": 2,
-    "url": "https://taslife-m1-r3-tema-4.viktoria-legal.chatgpt.site"
+    "url": "../lessons/m1-r3-t4/"
   },
   {
     "id": "m1-rIII-t5",
