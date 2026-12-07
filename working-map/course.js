@@ -46,7 +46,7 @@ const topics = [
     "id": "m1-rI-t3",
     "name": "Вимоги до діяльності з реалізації страхових та/або перестрахових продуктів",
     "section": 0,
-    "url": "https://taslife-ekspert-tema-3.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m1-r1-t3/"
   },
   {
     "id": "m1-rII-t1",
