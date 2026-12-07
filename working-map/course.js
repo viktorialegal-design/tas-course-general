@@ -64,7 +64,7 @@ const topics = [
     "id": "m1-rIII-t2",
     "name": "Переддоговірні відносини та розкриття інформації",
     "section": 2,
-    "url": "https://taslife-m1-r3-tema-2.viktoria-legal.chatgpt.site/"
+    "url": "../lessons/m1-r3-t2/"
   },
   {
     "id": "m1-rIII-t3",
