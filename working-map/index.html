@@ -38,8 +38,9 @@
 <div class="row"><a class="btn primary" href="../lessons/m1-r1-t1/" target="_blank" rel="noopener">Відкрити тему 1</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r1-t1/index.html">Файл уроку в GitHub</a></div>
 </article>
 <article class="card">
-<div class="lesson-badges"><span class="tag">GitHub</span></div>
+<div class="lesson-badges"><span class="tag">GitHub</span><span class="voice-badge">🎙 Voice</span></div>
 <h3>М1.Р1.Т-2. Загальні вимоги до здійснення діяльності із страхування</h3>
+<p>Дослівна озвучка — 32 хв 13 с. Пояснення своїми словами — 8 хв 57 с.</p>
 <div class="row"><a class="btn primary" href="../lessons/m1-r1-t2/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r1-t2/index.html">Файл уроку в GitHub</a></div>
 </article>
 <article class="card">
@@ -185,7 +186,10 @@ topics.splice(0, topics.length, ...publishedTopics);
 <script>
 const entryTopicPicker = document.querySelector('#entryTopic');
 archivedUnpublished.forEach(topic => entryTopicPicker.add(new Option('Архів · ' + topic.name, topic.id)));
-const builtInVoiceTopic = 'm1-r1-t1';
+const builtInVoiceTopics = {
+  'm1-r1-t1': { href: '../', label: 'Тема 1 · дослівна озвучка (27 хв 36 с) та пояснення (10 хв 30 с)' },
+  'm1-r1-t2': { href: '../lessons/m1-r1-t2/', label: 'Тема 2 · дослівна озвучка (32 хв 13 с) та пояснення (8 хв 57 с)' },
+};
 const voiceTopics = topics.map((topic, index) => {
   const match = topic.id.match(/^(m\d)-r[A-Z]+-t(\d+)$/);
   return { code: match[1] + '-r' + (topic.section + 1) + '-t' + match[2], topic, card: lessonCards[index] };
@@ -200,10 +204,11 @@ function showRecordings() {
   const code = topicPicker.value;
   document.querySelector('#voiceFilename').textContent = code + '-original.mp3';
   voiceFiles.replaceChildren();
-  if (code === builtInVoiceTopic) {
+  const builtIn = builtInVoiceTopics[code];
+  if (builtIn) {
     const link = document.createElement('a');
-    link.href = '../';
-    link.textContent = 'Тема 1 · дослівна озвучка (27 хв 36 с) та пояснення (10 хв 30 с)';
+    link.href = builtIn.href;
+    link.textContent = builtIn.label;
     voiceFiles.append(link);
   }
   for (const file of recordings.get(code) || []) {
@@ -224,7 +229,7 @@ function showRecordings() {
 
 function updateVoiceBadges() {
   voiceTopics.forEach(({code, topic, card}) => {
-    if (code !== builtInVoiceTopic && !recordings.has(code)) return;
+    if (!builtInVoiceTopics[code] && !recordings.has(code)) return;
     const mapRow = [...document.querySelectorAll('[data-status]')].find(select => select.dataset.status === topic.id)?.closest('.theme');
     for (const container of [card.querySelector('.lesson-badges'), mapRow?.querySelector('.row')]) {
       if (!container || container.querySelector('.voice-badge')) continue;
