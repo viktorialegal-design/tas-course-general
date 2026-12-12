@@ -56,10 +56,11 @@
 </article>
 
 <article class="card">
-<div class="lesson-badges"><span class="tag">GitHub</span></div>
+<div class="lesson-badges"><span class="tag">GitHub</span><span class="voice-badge">🎙 Voice</span></div>
 <h3>М1.Р3.Т-1. Принципи та класи страхування</h3>
-<div class="row"><a class="btn primary" href="../lessons/m1-r3-t1/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r3-t1/index.html">Файл уроку в GitHub</a><a class="btn" href="../lessons/m1-r3-t1/m1-r3-t1.zip">Завантажити ZIP</a></div>
+<p class="voice-duration-note">Оригінальна озвучка — 42:57. Пояснення теми — 27:46.</p><div class="row"><a class="btn primary" href="../lessons/m1-r3-t1/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r3-t1/index.html">Файл уроку в GitHub</a><a class="btn" href="../lessons/m1-r3-t1/m1-r3-t1.zip">Завантажити ZIP</a></div>
 </article>
+
 <article class="card">
 <div class="lesson-badges"><span class="tag">GitHub</span></div>
 <h3>М1.Р3.Т-2. Переддоговірні відносини та розкриття інформації клієнту</h3>
@@ -189,6 +190,7 @@ topics.splice(0, topics.length, ...publishedTopics);
 const entryTopicPicker = document.querySelector('#entryTopic');
 archivedUnpublished.forEach(topic => entryTopicPicker.add(new Option('Архів · ' + topic.name, topic.id)));
 const builtInVoiceTopics = {
+  'm1-r3-t1': { href: '../lessons/m1-r3-t1/', label: 'М1 · Розділ 3 · Тема 1 · оригінальна озвучка (42:57) та пояснення (27:46)' },
   'm1-r2-t1': { href: '../lessons/m1-r2-t1/', label: 'М1 · Розділ 2 · Тема 1 · оригінальна озвучка (41:46) та пояснення (32:13)' },
   'm1-r1-t3': { href: '../lessons/m1-r1-t3/', label: 'Тема 3 · оригінальна озвучка (91:03) та пояснення (39:53)' },
   'm1-r1-t1': { href: '../', label: 'Тема 1 · дослівна озвучка (27 хв 36 с) та пояснення (10 хв 30 с)' },
@@ -288,5 +290,3 @@ updateVoiceBadges();
 loadRecordings();
 </script>
 </body></html>
-
-
