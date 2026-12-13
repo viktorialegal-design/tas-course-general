@@ -1,0 +1,27 @@
+name: Import approved M1 R4 T2 recordings
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-m1-r4-t2-audio.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.before == 'e0c96faa59edc6d3140ae37c0c1782ebd2ccb8e1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and commit the two approved recordings
+        working-directory: lessons/m1-r4-t2
+        run: |
+          set -eu
+          test ! -e m1-r4-t2-original.mp3
+          test ! -e m1-r4-t2-explanation.mp3
+          curl -fsSL --retry 2 'https://resource2.heygen.ai/audio/91a604fc05ec4c02bfe47eb241ed7e8d/original.mp3' -o m1-r4-t2-original.mp3
+          curl -fsSL --retry 2 'https://resource2.heygen.ai/audio/eabed299c5b946c3b838e5b0ad8f80b7/original.mp3' -o m1-r4-t2-explanation.mp3
+          echo '13fc95df3251233d4ac26989452ffcab74430098876b7e329fcaa22795ee0547  m1-r4-t2-original.mp3' | sha256sum -c -
+          echo '5305c9714aecd1335289aa5e861c24a2832f7c1f07c02c4dff6bd07c83fd53e3  m1-r4-t2-explanation.mp3' | sha256sum -c -
+          git add m1-r4-t2-original.mp3 m1-r4-t2-explanation.mp3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add verified M1 R4 T2 recordings'
+          git push origin HEAD:main
