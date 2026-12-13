@@ -80,10 +80,11 @@
 </article>
 
 <article class="card">
-<div class="lesson-badges"><span class="tag">GitHub</span></div>
+<div class="lesson-badges"><span class="tag">GitHub</span><span class="voice-badge">🎙 Voice</span></div>
 <h3>М1.Р3.Т-5. Державне регулювання та нагляд</h3>
-<div class="row"><a class="btn primary" href="../lessons/m1-r3-t5/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r3-t5/index.html">Файл уроку в GitHub</a></div>
+<p class="voice-duration-note">Оригінальна озвучка — 66:06. Пояснення теми — 23:29.</p><div class="row"><a class="btn primary" href="../lessons/m1-r3-t5/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r3-t5/index.html">Файл уроку в GitHub</a></div>
 </article>
+
 <article class="card">
 <div class="lesson-badges"><span class="tag">GitHub</span><span class="voice-badge">🎙 Voice</span></div>
 <h3>М1.Р4.Т-1. Основні принципи захисту прав споживачів</h3>
@@ -194,6 +195,7 @@ topics.splice(0, topics.length, ...publishedTopics);
 const entryTopicPicker = document.querySelector('#entryTopic');
 archivedUnpublished.forEach(topic => entryTopicPicker.add(new Option('Архів · ' + topic.name, topic.id)));
 const builtInVoiceTopics = {
+  'm1-r3-t5': { href: '../lessons/m1-r3-t5/', label: 'М1 · Розділ 3 · Тема 5 · оригінальна озвучка (66:06) та пояснення (23:29)' },
   'm1-r4-t1': { href: '../lessons/m1-r4-t1/', label: 'М1 · Розділ 4 · Тема 1 · оригінальна озвучка (19:43) та пояснення (12:47)' },
   'm1-r3-t4': { href: '../lessons/m1-r3-t4/', label: 'М1 · Розділ 3 · Тема 4 · оригінальна озвучка (45:46) та пояснення (23:55)' },
   'm1-r3-t3': { href: '../lessons/m1-r3-t3/', label: 'М1 · Розділ 3 · Тема 3 · оригінальна озвучка (54:52) та пояснення (22:16)' },
