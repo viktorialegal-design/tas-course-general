@@ -102,9 +102,9 @@
 <p class="voice-duration-note">Оригінальна озвучка — 17:36. Пояснення теми — 12:17.</p><div class="row"><a class="btn primary" href="../lessons/m1-r4-t3/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m1-r4-t3/index.html">Файл уроку в GitHub</a></div>
 </article>
 <article class="card">
-<div class="lesson-badges"><span class="tag">GitHub</span></div>
+<div class="lesson-badges"><span class="tag">GitHub</span><span class="voice-badge">🎙 Voice</span></div>
 <h3>М2.Р5.Т-1. Вимоги та потреби клієнта, вибір продукту</h3>
-<div class="row"><a class="btn primary" href="../lessons/m2-r5-t1/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m2-r5-t1/index.html">Файл уроку в GitHub</a></div>
+<p class="voice-duration-note">Оригінальна озвучка — 48:50. Пояснення теми — 24:36.</p><div class="row"><a class="btn primary" href="../lessons/m2-r5-t1/" target="_blank" rel="noopener">Відкрити тему</a><a class="btn" href="https://github.com/viktorialegal-design/tas-course-general/blob/main/lessons/m2-r5-t1/index.html">Файл уроку в GitHub</a></div>
 </article>
 <article class="card">
 <div class="lesson-badges"><span class="tag">GitHub</span></div>
@@ -195,6 +195,7 @@ topics.splice(0, topics.length, ...publishedTopics);
 const entryTopicPicker = document.querySelector('#entryTopic');
 archivedUnpublished.forEach(topic => entryTopicPicker.add(new Option('Архів · ' + topic.name, topic.id)));
 const builtInVoiceTopics = {
+  'm2-r5-t1': { href: '../lessons/m2-r5-t1/', label: 'М2 · Розділ 5 · Тема 1 · оригінальна озвучка (48:50) та пояснення (24:36)' },
   'm1-r4-t3': { href: '../lessons/m1-r4-t3/', label: 'М1 · Розділ 4 · Тема 3 · оригінальна озвучка (17:36) та пояснення (12:17)' },
   'm1-r4-t2': { href: '../lessons/m1-r4-t2/', label: 'М1 · Розділ 4 · Тема 2 · оригінальна озвучка (18:11) та пояснення (12:25)' },
   'm1-r3-t5': { href: '../lessons/m1-r3-t5/', label: 'М1 · Розділ 3 · Тема 5 · оригінальна озвучка (66:06) та пояснення (23:29)' },
