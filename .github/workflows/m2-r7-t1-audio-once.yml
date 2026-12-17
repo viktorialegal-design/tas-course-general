@@ -1,0 +1,26 @@
+name: Import approved M2 R7 T1 audio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m2-r7-t1-audio-once.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.run_attempt == 1 && github.event.before == 'be9c0d14d0925e1726caae1b557440db60773764'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lessons/m2-r7-t1
+      - working-directory: lessons/m2-r7-t1
+        run: |
+          set -euo pipefail
+          curl --fail --retry 2 -o m2-r7-t1-original.mp3 https://resource2.heygen.ai/audio/09af14a20dad4819a281ee921a161d52/original.mp3
+          curl --fail --retry 2 -o m2-r7-t1-explanation.mp3 https://resource2.heygen.ai/audio/a6cabe00d8314c1c9419a4255a011fb1/original.mp3
+          echo '92ecc3ff1137e002047d671ec48a8a977896b6465c5d998f867f020c25613180  m2-r7-t1-original.mp3' | sha256sum -c -
+          echo '8585b956ac1210eb6cbe8bc5ec4b3cab230097c27fb2a2298ec0ca05ddf2ba6d  m2-r7-t1-explanation.mp3' | sha256sum -c -
+          git add -- m2-r7-t1-original.mp3 m2-r7-t1-explanation.mp3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add approved M2 R7 T1 audio'
+          git push origin HEAD:main
